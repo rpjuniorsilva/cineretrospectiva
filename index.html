@@ -303,7 +303,7 @@ button:disabled{opacity:.45;cursor:wait}
 <header>
   <div class="eyebrow">UM DIÁRIO VISUAL DE CINEMA</div>
   <h1>CINE<span>RETRO</span>SPECTIVA</h1>
-  <p>Cole sua lista, encontre os filmes no TMDB e transforme o mês em uma story com estética de pôster clássico.</p>
+  <p>Cole sua lista, encontre os filmes no TMDB e transforme o mês em uma story com pôsteres reais.</p>
 </header>
 
 <main class="wrap">
@@ -313,7 +313,7 @@ button:disabled{opacity:.45;cursor:wait}
       <label for="token">API Read Access Token</label>
       <input id="token" type="password" placeholder="Cole aqui seu token do TMDB" autocomplete="off">
     </div>
-    <div class="hint">O token fica somente nesta página, em memória. Não é enviado a nenhum servidor além da API oficial do TMDB.</div>
+    <div class="hint">O token fica somente nesta página, em memória. Não é enviado a nenhum servidor além da API oficial do TMDB. Para obter: TMDB → Configurações da conta → API.</div>
   </section>
 
   <section class="panel">
@@ -322,10 +322,18 @@ button:disabled{opacity:.45;cursor:wait}
       <div class="field">
         <label for="monthSelect">Mês</label>
         <select id="monthSelect">
-          <option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option>
-          <option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option>
-          <option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option>
-          <option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
+          <option value="0">Janeiro</option>
+          <option value="1">Fevereiro</option>
+          <option value="2">Março</option>
+          <option value="3">Abril</option>
+          <option value="4">Maio</option>
+          <option value="5">Junho</option>
+          <option value="6">Julho</option>
+          <option value="7">Agosto</option>
+          <option value="8">Setembro</option>
+          <option value="9">Outubro</option>
+          <option value="10">Novembro</option>
+          <option value="11">Dezembro</option>
         </select>
       </div>
       <div class="field">
@@ -333,19 +341,20 @@ button:disabled{opacity:.45;cursor:wait}
         <input id="yearInput" type="number" min="1900" max="2100" step="1">
       </div>
     </div>
+    <div class="hint">Escolha o mês e o ano em que os filmes foram assistidos. A arte não usará automaticamente o mês atual.</div>
   </section>
 
   <section class="panel">
     <h2>03 / SUA LISTA DE FILMES</h2>
     <div class="field">
       <label for="films">Um filme por linha: Título | Ano do filme | Local | Nota | Festival (opcional)</label>
-      <textarea id="films" placeholder="Cinema Paradiso | 1988 | Cinema | 5 | Italiano&#10;Spartacus | 1960 | Casa | 4.5 |&#10;La Vita va così | 2025 | Cinema | 4 | Italiano"></textarea>
+      <textarea id="films" placeholder="Cinema Paradiso | 1988 | Cinema | 5 | Italiano"></textarea>
     </div>
-    <div class="hint">Local: Cinema ou Casa. Ano do filme e nota são opcionais.</div>
+    <div class="hint">Local: Cinema ou Casa. Ano do filme e nota são opcionais. O quinto campo guarda o festival (Francês, Italiano etc.). Se não informar o local, ficará como “não confirmado”.</div>
     <div class="actions">
-      <button id="searchBtn" onclick="searchFilms()">BUSCAR PÔSTERES</button>
-      <button class="secondary" onclick="loadExample()">CARREGAR EXEMPLO</button>
-      <button class="secondary" onclick="clearAll()">LIMPAR</button>
+      <button type="button" id="searchBtn" onclick="searchFilms()">BUSCAR PÔSTERES</button>
+      <button type="button" class="secondary" onclick="loadExample()">CARREGAR EXEMPLO</button>
+      <button type="button" class="secondary" onclick="clearAll()">LIMPAR</button>
     </div>
     <div id="status" class="status" role="status"></div>
   </section>
@@ -354,7 +363,7 @@ button:disabled{opacity:.45;cursor:wait}
     <h2>04 / CONFERIR CORRESPONDÊNCIAS</h2>
     <p class="hint">Confira título, ano e pôster. Quando houver mais de uma opção, selecione a correta.</p>
     <div id="matchList" class="list"></div>
-    <div class="actions"><button class="gold" onclick="buildStory()">GERAR STORY</button></div>
+    <div class="actions"><button type="button" class="gold" onclick="buildStory()">GERAR STORY</button></div>
   </section>
 
   <section id="result" class="panel hidden">
@@ -363,7 +372,7 @@ button:disabled{opacity:.45;cursor:wait}
         <h2>05 / SUA RETROSPECTIVA</h2>
         <p>Prévia vertical 9:16 com pôsteres originais.</p>
       </div>
-      <button onclick="downloadStory()">BAIXAR PNG</button>
+      <button type="button" onclick="downloadStory()">BAIXAR PNG</button>
     </div>
 
     <div id="story" class="posterboard">
@@ -397,22 +406,22 @@ button:disabled{opacity:.45;cursor:wait}
           <span id="monthNameLabel">NOVEMBRO</span> <span id="yearNumLabel" class="year-red">2026</span>
         </div>
         <div class="hero-count">
-          <span id="totalNum" class="num-gold">41</span> FILMES
+          <span id="totalNum" class="num-gold">00</span> FILMES
         </div>
       </div>
 
       <div class="poster-stats">
         <div class="p-stat">
-          <span id="hoursNum" class="p-stat-val">≈ 75H</span>
+          <span id="hoursNum" class="p-stat-val">—</span>
           <span class="p-stat-lbl">NA TELA</span>
           <span class="p-stat-sub">(ESTIMATIVA)</span>
         </div>
         <div class="p-stat">
-          <span id="homeNum" class="p-stat-val">12</span>
+          <span id="homeNum" class="p-stat-val">0</span>
           <span class="p-stat-lbl">EM CASA</span>
         </div>
         <div class="p-stat">
-          <span id="cinemaNum" class="p-stat-val">29</span>
+          <span id="cinemaNum" class="p-stat-val">0</span>
           <span class="p-stat-lbl">NO CINEMA</span>
         </div>
       </div>
@@ -429,4 +438,218 @@ button:disabled{opacity:.45;cursor:wait}
       <div class="filmstrip-bottom"></div>
 
       <svg class="popcorn-art" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="38" cy="42" r="11" fill="#e8cfa0"/><circle cx="52" cy="36" r="
+        <circle cx="38" cy="42" r="11" fill="#e8cfa0"/><circle cx="52" cy="36" r="13" fill="#f5dfb3"/>
+        <circle cx="68" cy="40" r="12" fill="#e3c58e"/><circle cx="80" cy="46" r="10" fill="#d9b779"/>
+        <circle cx="46" cy="48" r="11" fill="#fff0cc"/><circle cx="62" cy="47" r="12" fill="#f2d69b"/>
+        <polygon points="30,48 88,48 79,108 39,108" fill="#e8e2d5" stroke="#222" stroke-width="1.5"/>
+        <polygon points="41,48 51,48 49,108 42,108" fill="#1e1e1e"/>
+        <polygon points="61,48 71,48 67,108 60,108" fill="#1e1e1e"/>
+        <polygon points="79,48 86,48 78,108 74,108" fill="#1e1e1e"/>
+        <circle cx="16" cy="96" r="6" fill="#f2d69b"/>
+        <circle cx="25" cy="102" r="5" fill="#e3c58e"/>
+      </svg>
+    </div>
+
+    <div class="credit">*Duração somada a partir das fichas disponíveis no TMDB. <br>This product uses the TMDB API but is not endorsed or certified by TMDB.</div>
+  </section>
+</main>
+
+<script>
+let films = [];
+const API = 'https://api.themoviedb.org/3';
+const IMG = 'https://image.tmdb.org/t/p/w342';
+const NL = String.fromCharCode(10);
+
+function token() {
+  return document.getElementById('token').value.trim();
+}
+
+function initPeriod() {
+  const now = new Date();
+  document.getElementById('monthSelect').value = String(now.getMonth());
+  document.getElementById('yearInput').value = String(now.getFullYear());
+}
+initPeriod();
+
+function setStatus(t) {
+  document.getElementById('status').textContent = t;
+}
+
+function loadExample() {
+  document.getElementById('films').value = [
+    'Cinema Paradiso | 1988 | Cinema | 5',
+    'Spartacus | 1960 | Casa | 4.5',
+    'The Godfather | 1972 | Cinema | 5'
+  ].join(NL);
+}
+
+function clearAll() {
+  document.getElementById('films').value = '';
+  films = [];
+  document.getElementById('matches').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  setStatus('');
+}
+
+function parseList() {
+  return document.getElementById('films').value
+    .split(/\r?\n/)
+    .map(function(x) { return x.trim(); })
+    .filter(Boolean)
+    .map(function(line, i) {
+      let p = line.split('|').map(function(x) { return x.trim(); });
+      return {
+        line: i + 1,
+        query: p[0],
+        year: p[1] || '',
+        place: (p[2] || '').toLowerCase(),
+        rating: p[3] || '',
+        festival: p[4] || '',
+        selected: null,
+        candidates: [],
+        runtime: null
+      };
+    });
+}
+
+async function api(path) {
+  let r = await fetch(API + path, {
+    headers: {
+      Authorization: 'Bearer ' + token(),
+      accept: 'application/json'
+    }
+  });
+  if (!r.ok) {
+    let msg = 'Erro ' + r.status;
+    try {
+      let j = await r.json();
+      msg = j.status_message || msg;
+    } catch (e) {}
+    throw Error(msg);
+  }
+  return r.json();
+}
+
+async function searchFilms() {
+  if (!token()) {
+    setStatus('Cole seu API Read Access Token para conectar.');
+    return;
+  }
+  films = parseList();
+  if (!films.length) {
+    setStatus('Cole pelo menos um título.');
+    return;
+  }
+  let btn = document.getElementById('searchBtn');
+  btn.disabled = true;
+  document.getElementById('matches').classList.remove('hidden');
+  document.getElementById('result').classList.add('hidden');
+  let out = document.getElementById('matchList');
+  out.innerHTML = '';
+
+  try {
+    for (let i = 0; i < films.length; i++) {
+      let f = films[i];
+      setStatus('Pesquisando ' + (i + 1) + '/' + films.length + ': ' + f.query);
+      let params = new URLSearchParams({
+        query: f.query,
+        include_adult: 'false',
+        language: 'pt-BR'
+      });
+      if (/^\d{4}$/.test(f.year)) params.set('primary_release_year', f.year);
+
+      let data = await api('/search/movie?' + params);
+      let results = data.results || [];
+      if (!results.length) {
+        params.set('language', 'en-US');
+        data = await api('/search/movie?' + params);
+        results = data.results || [];
+      }
+
+      f.candidates = results.slice(0, 8);
+      if (f.year) {
+        f.candidates.sort(function(a, b) {
+          return Number((b.release_date || '').startsWith(f.year)) - Number((a.release_date || '').startsWith(f.year));
+        });
+      }
+      f.selected = f.candidates.find(function(x) {
+        return !f.year || (x.release_date || '').startsWith(f.year);
+      }) || f.candidates[0] || null;
+
+      renderMatch(i);
+    }
+    setStatus('Busca concluída: ' + films.length + ' título(s). Confira as correspondências antes de gerar.');
+  } catch (e) {
+    setStatus('Não foi possível consultar o TMDB: ' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderMatch(i) {
+  let f = films[i];
+  let row = document.createElement('div');
+  row.className = 'filmrow';
+  let m = f.selected;
+  let img = m && m.poster_path
+    ? '<img src="' + IMG + m.poster_path + '" crossorigin="anonymous" alt="Pôster">'
+    : '<div class="missing">SEM<br>PÔSTER</div>';
+
+  let title = m
+    ? esc(m.title) + ' <small>(' + ((m.release_date || '').slice(0, 4) || 'ano n/d') + ') · ' + esc(m.original_title || '') + '</small>'
+    : '<strong>Nenhum resultado encontrado</strong><small>Verifique o título ou tente outro nome.</small>';
+
+  let select = '';
+  if (f.candidates.length) {
+    let opts = f.candidates.map(function(x) {
+      let sel = (m && x.id === m.id) ? 'selected' : '';
+      let yr = (x.release_date || '').slice(0, 4) || 's/ano';
+      return '<option value="' + x.id + '" ' + sel + '>' + esc(x.title) + ' (' + yr + ')</option>';
+    }).join('');
+    select = '<select aria-label="Escolher filme" onchange="chooseFilm(' + i + ',this.value)">' + opts + '</select>';
+  } else {
+    select = '<small>Sem correspondência</small>';
+  }
+
+  let ratingTxt = f.rating ? ' · Nota ' + esc(f.rating) : '';
+  row.innerHTML = img +
+    '<div><strong>' + esc(f.query) + '</strong>' + title +
+    '<small>Local: ' + esc(f.place || 'não confirmado') + ratingTxt + '</small></div>' +
+    select;
+  document.getElementById('matchList').appendChild(row);
+}
+
+function chooseFilm(i, id) {
+  films[i].selected = films[i].candidates.find(function(x) {
+    return String(x.id) === String(id);
+  }) || null;
+  let rows = document.getElementById('matchList');
+  rows.innerHTML = '';
+  films.forEach(function(f, j) { renderMatch(j); });
+}
+
+async function buildStory() {
+  let selected = films.filter(function(f) { return f.selected; });
+  if (!selected.length) {
+    setStatus('Nenhum filme foi identificado.');
+    return;
+  }
+
+  let totalMin = 0;
+  let known = 0;
+  for (let i = 0; i < selected.length; i++) {
+    let f = selected[i];
+    setStatus('Buscando duração ' + (i + 1) + '/' + selected.length + ': ' + f.selected.title);
+    try {
+      let d = await api('/movie/' + f.selected.id + '?language=pt-BR');
+      f.runtime = Number(d.runtime) || null;
+      if (f.runtime) {
+        totalMin += f.runtime;
+        known++;
+      }
+    } catch (e) {
+      f.runtime = null;
+    }
+  }
+
+  let home = selected.filter(function(f) { return /casa|home/.test
