@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CineRetrospectiva | TMDB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +42,7 @@ button:disabled{opacity:.45;cursor:wait}
 .credit{font-size:11px;color:#888;text-align:center;margin-top:12px}
 .hidden{display:none}
 
-/* ================= VISUAL DA ARTE (STORY 9:16) ================= */
+/* ================= NOVO VISUAL DA ARTE (STORY 9:16) ================= */
 .posterboard {
   width: min(100%, 450px);
   margin: 18px auto 0;
@@ -59,19 +58,21 @@ button:disabled{opacity:.45;cursor:wait}
   font-family: 'Anton', Impact, sans-serif;
 }
 
+/* Textura grunge / grão sutil */
 .posterboard::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: 
+  background-image:
     radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0),
     radial-gradient(rgba(0,0,0,0.4) 1px, transparent 0);
   background-size: 16px 16px, 23px 23px;
   background-position: 0 0, 7px 11px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 
+/* Película de filme na lateral esquerda */
 .filmstrip-left {
   position: absolute;
   top: 0;
@@ -91,6 +92,7 @@ button:disabled{opacity:.45;cursor:wait}
   opacity: 0.85;
 }
 
+/* Projetor e feixe de luz no topo esquerdo */
 .projector-art {
   position: absolute;
   top: 8px;
@@ -101,6 +103,7 @@ button:disabled{opacity:.45;cursor:wait}
   pointer-events: none;
 }
 
+/* Cabeçalho Superior */
 .poster-header {
   position: relative;
   z-index: 3;
@@ -142,6 +145,7 @@ button:disabled{opacity:.45;cursor:wait}
   color: #f2c230;
 }
 
+/* Barra de Estatísticas */
 .poster-stats {
   position: relative;
   z-index: 3;
@@ -197,6 +201,7 @@ button:disabled{opacity:.45;cursor:wait}
   margin-bottom: 10px;
 }
 
+/* Grade de Pôsteres (7 colunas como na referência) */
 .postergrid {
   position: relative;
   z-index: 3;
@@ -221,6 +226,7 @@ button:disabled{opacity:.45;cursor:wait}
   height: 100%;
   object-fit: cover;
   display: block;
+  filter: none;
 }
 
 .poster-card .ph {
@@ -237,6 +243,7 @@ button:disabled{opacity:.45;cursor:wait}
   text-transform: uppercase;
 }
 
+/* Rodapé Decorativo (Linhas, Película e Pipoca) */
 .poster-footer-decor {
   position: relative;
   z-index: 3;
@@ -303,7 +310,7 @@ button:disabled{opacity:.45;cursor:wait}
 <header>
   <div class="eyebrow">UM DIÁRIO VISUAL DE CINEMA</div>
   <h1>CINE<span>RETRO</span>SPECTIVA</h1>
-  <p>Cole sua lista, encontre os filmes no TMDB e transforme o mês em uma story com pôsteres reais.</p>
+  <p>Cole sua lista, encontre os filmes no TMDB e transforme o mês em uma story com estética de pôster clássico.</p>
 </header>
 
 <main class="wrap">
@@ -313,7 +320,7 @@ button:disabled{opacity:.45;cursor:wait}
       <label for="token">API Read Access Token</label>
       <input id="token" type="password" placeholder="Cole aqui seu token do TMDB" autocomplete="off">
     </div>
-    <div class="hint">O token fica somente nesta página, em memória. Não é enviado a nenhum servidor além da API oficial do TMDB. Para obter: TMDB → Configurações da conta → API.</div>
+    <div class="hint">O token fica somente nesta página, em memória. Não é enviado a nenhum servidor além da API oficial do TMDB.</div>
   </section>
 
   <section class="panel">
@@ -322,18 +329,10 @@ button:disabled{opacity:.45;cursor:wait}
       <div class="field">
         <label for="monthSelect">Mês</label>
         <select id="monthSelect">
-          <option value="0">Janeiro</option>
-          <option value="1">Fevereiro</option>
-          <option value="2">Março</option>
-          <option value="3">Abril</option>
-          <option value="4">Maio</option>
-          <option value="5">Junho</option>
-          <option value="6">Julho</option>
-          <option value="7">Agosto</option>
-          <option value="8">Setembro</option>
-          <option value="9">Outubro</option>
-          <option value="10">Novembro</option>
-          <option value="11">Dezembro</option>
+          <option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option>
+          <option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option>
+          <option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option>
+          <option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
         </select>
       </div>
       <div class="field">
@@ -341,20 +340,19 @@ button:disabled{opacity:.45;cursor:wait}
         <input id="yearInput" type="number" min="1900" max="2100" step="1">
       </div>
     </div>
-    <div class="hint">Escolha o mês e o ano em que os filmes foram assistidos. A arte não usará automaticamente o mês atual.</div>
   </section>
 
   <section class="panel">
     <h2>03 / SUA LISTA DE FILMES</h2>
     <div class="field">
       <label for="films">Um filme por linha: Título | Ano do filme | Local | Nota | Festival (opcional)</label>
-      <textarea id="films" placeholder="Cinema Paradiso | 1988 | Cinema | 5 | Italiano"></textarea>
+      <textarea id="films" placeholder="Cinema Paradiso | 1988 | Cinema | 5 | Italiano&#10;Spartacus | 1960 | Casa | 4.5 |&#10;La Vita va così | 2025 | Cinema | 4 | Italiano"></textarea>
     </div>
-    <div class="hint">Local: Cinema ou Casa. Ano do filme e nota são opcionais. O quinto campo guarda o festival (Francês, Italiano etc.). Se não informar o local, ficará como “não confirmado”.</div>
+    <div class="hint">Local: Cinema ou Casa. Ano do filme e nota são opcionais.</div>
     <div class="actions">
-      <button type="button" id="searchBtn" onclick="searchFilms()">BUSCAR PÔSTERES</button>
-      <button type="button" class="secondary" onclick="loadExample()">CARREGAR EXEMPLO</button>
-      <button type="button" class="secondary" onclick="clearAll()">LIMPAR</button>
+      <button id="searchBtn" onclick="searchFilms()">BUSCAR PÔSTERES</button>
+      <button class="secondary" onclick="loadExample()">CARREGAR EXEMPLO</button>
+      <button class="secondary" onclick="clearAll()">LIMPAR</button>
     </div>
     <div id="status" class="status" role="status"></div>
   </section>
@@ -363,21 +361,23 @@ button:disabled{opacity:.45;cursor:wait}
     <h2>04 / CONFERIR CORRESPONDÊNCIAS</h2>
     <p class="hint">Confira título, ano e pôster. Quando houver mais de uma opção, selecione a correta.</p>
     <div id="matchList" class="list"></div>
-    <div class="actions"><button type="button" class="gold" onclick="buildStory()">GERAR STORY</button></div>
+    <div class="actions"><button class="gold" onclick="buildStory()">GERAR STORY</button></div>
   </section>
 
   <section id="result" class="panel hidden">
     <div class="previewhead">
       <div>
         <h2>05 / SUA RETROSPECTIVA</h2>
-        <p>Prévia vertical 9:16 com pôsteres originais.</p>
+        <p>Prévia vertical 9:16 no estilo pôster vintage.</p>
       </div>
-      <button type="button" onclick="downloadStory()">BAIXAR PNG</button>
+      <button onclick="downloadStory()">BAIXAR PNG</button>
     </div>
 
+    <!-- ÁREA DA ARTE FINAL -->
     <div id="story" class="posterboard">
       <div class="filmstrip-left"></div>
 
+      <!-- Ilustração SVG do Projetor com Feixe de Luz -->
       <svg class="projector-art" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="beamGrad" x1="78" y1="65" x2="195" y2="25" gradientUnits="userSpaceOnUse">
@@ -385,51 +385,60 @@ button:disabled{opacity:.45;cursor:wait}
             <stop offset="100%" stop-color="#f4f1e9" stop-opacity="0"/>
           </linearGradient>
         </defs>
+        <!-- Feixe de luz -->
         <polygon points="78,56 198,5 198,118 78,74" fill="url(#beamGrad)"/>
+        <!-- Rolos de filme -->
         <circle cx="34" cy="34" r="22" fill="#1c1c1c" stroke="#666" stroke-width="2.5"/>
         <circle cx="34" cy="34" r="6" fill="#090909" stroke="#888" stroke-width="1.5"/>
         <circle cx="34" cy="21" r="3" fill="#090909"/><circle cx="34" cy="47" r="3" fill="#090909"/>
         <circle cx="21" cy="34" r="3" fill="#090909"/><circle cx="47" cy="34" r="3" fill="#090909"/>
+
         <circle cx="64" cy="26" r="16" fill="#222" stroke="#777" stroke-width="2"/>
         <circle cx="64" cy="26" r="4" fill="#090909"/>
+        <!-- Corpo do Projetor -->
         <rect x="26" y="52" width="44" height="30" rx="3" fill="#2a2a2a" stroke="#777" stroke-width="1.5"/>
         <polygon points="70,58 84,53 84,77 70,72" fill="#444" stroke="#888" stroke-width="1.2"/>
         <ellipse cx="84" cy="65" rx="2.5" ry="12" fill="#fff8dc"/>
+        <!-- Tripé -->
         <line x1="42" y1="82" x2="18" y2="165" stroke="#555" stroke-width="3.5"/>
         <line x1="54" y1="82" x2="72" y2="165" stroke="#444" stroke-width="3.5"/>
         <line x1="48" y1="82" x2="46" y2="168" stroke="#666" stroke-width="3"/>
       </svg>
 
+      <!-- Cabeçalho -->
       <div class="poster-header">
         <div class="red-bar-top"></div>
         <div class="period-title">
           <span id="monthNameLabel">NOVEMBRO</span> <span id="yearNumLabel" class="year-red">2026</span>
         </div>
         <div class="hero-count">
-          <span id="totalNum" class="num-gold">00</span> FILMES
+          <span id="totalNum" class="num-gold">41</span> FILMES
         </div>
       </div>
 
+      <!-- Estatísticas -->
       <div class="poster-stats">
         <div class="p-stat">
-          <span id="hoursNum" class="p-stat-val">—</span>
+          <span id="hoursNum" class="p-stat-val">≈ 75H</span>
           <span class="p-stat-lbl">NA TELA</span>
           <span class="p-stat-sub">(ESTIMATIVA)</span>
         </div>
         <div class="p-stat">
-          <span id="homeNum" class="p-stat-val">0</span>
+          <span id="homeNum" class="p-stat-val">12</span>
           <span class="p-stat-lbl">EM CASA</span>
         </div>
         <div class="p-stat">
-          <span id="cinemaNum" class="p-stat-val">0</span>
+          <span id="cinemaNum" class="p-stat-val">29</span>
           <span class="p-stat-lbl">NO CINEMA</span>
         </div>
       </div>
 
       <div class="red-bar-mid"></div>
 
+      <!-- Grade de Pôsteres -->
       <div id="posterGrid" class="postergrid"></div>
 
+      <!-- Rodapé -->
       <div class="poster-footer-decor">
         <div class="red-bar-bottom"></div>
         <div class="yellow-bar-bottom"></div>
@@ -437,14 +446,18 @@ button:disabled{opacity:.45;cursor:wait}
 
       <div class="filmstrip-bottom"></div>
 
+      <!-- Ilustração SVG do Balde de Pipoca -->
       <svg class="popcorn-art" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Pipocas no topo -->
         <circle cx="38" cy="42" r="11" fill="#e8cfa0"/><circle cx="52" cy="36" r="13" fill="#f5dfb3"/>
         <circle cx="68" cy="40" r="12" fill="#e3c58e"/><circle cx="80" cy="46" r="10" fill="#d9b779"/>
         <circle cx="46" cy="48" r="11" fill="#fff0cc"/><circle cx="62" cy="47" r="12" fill="#f2d69b"/>
+        <!-- Balde Listrado -->
         <polygon points="30,48 88,48 79,108 39,108" fill="#e8e2d5" stroke="#222" stroke-width="1.5"/>
         <polygon points="41,48 51,48 49,108 42,108" fill="#1e1e1e"/>
         <polygon points="61,48 71,48 67,108 60,108" fill="#1e1e1e"/>
         <polygon points="79,48 86,48 78,108 74,108" fill="#1e1e1e"/>
+        <!-- Pipocas caídas -->
         <circle cx="16" cy="96" r="6" fill="#f2d69b"/>
         <circle cx="25" cy="102" r="5" fill="#e3c58e"/>
       </svg>
@@ -455,201 +468,126 @@ button:disabled{opacity:.45;cursor:wait}
 </main>
 
 <script>
-let films = [];
-const API = 'https://api.themoviedb.org/3';
-const IMG = 'https://image.tmdb.org/t/p/w342';
-const NL = String.fromCharCode(10);
-
-function token() {
-  return document.getElementById('token').value.trim();
-}
-
-function initPeriod() {
-  const now = new Date();
-  document.getElementById('monthSelect').value = String(now.getMonth());
-  document.getElementById('yearInput').value = String(now.getFullYear());
-}
+let films=[];const API='https://api.themoviedb.org/3';const IMG='https://image.tmdb.org/t/p/w342';
+function token(){return document.getElementById('token').value.trim()}
+function initPeriod(){const now=new Date();document.getElementById('monthSelect').value=String(now.getMonth());document.getElementById('yearInput').value=now.getFullYear()}
 initPeriod();
+function setStatus(t){document.getElementById('status').textContent=t}
+function loadExample(){document.getElementById('films').value='Cinema Paradiso | 1988 | Cinema | 5\nSpartacus | 1960 | Casa | 4.5\nThe Godfather | 1972 | Cinema | 5\nInglourious Basterds | 2009 | Casa | 5\nCivil War | 2024 | Cinema | 4\nGodzilla Minus One | 2023 | Cinema | 4.5\nThe Phantom of the Opera | 2004 | Casa | 4';}
+function clearAll(){document.getElementById('films').value='';films=[];document.getElementById('matches').classList.add('hidden');document.getElementById('result').classList.add('hidden');setStatus('')}
+function parseList(){return document.getElementById('films').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map((line,i)=>{let p=line.split('|').map(x=>x.trim());return {line:i+1,query:p[0],year:p[1]||'',place:(p[2]||'').toLowerCase(),rating:p[3]||'',festival:p[4]||'',selected:null,candidates:[],runtime:null}})}
+async function api(path){let r=await fetch(API+path,{headers:{Authorization:'Bearer '+token(),accept:'application/json'}});if(!r.ok){let msg='Erro '+r.status;try{let j=await r.json();msg=j.status_message||msg}catch(e){}throw Error(msg)}return r.json()}
 
-function setStatus(t) {
-  document.getElementById('status').textContent = t;
-}
-
-function loadExample() {
-  document.getElementById('films').value = [
-    'Cinema Paradiso | 1988 | Cinema | 5',
-    'Spartacus | 1960 | Casa | 4.5',
-    'The Godfather | 1972 | Cinema | 5'
-  ].join(NL);
-}
-
-function clearAll() {
-  document.getElementById('films').value = '';
-  films = [];
-  document.getElementById('matches').classList.add('hidden');
-  document.getElementById('result').classList.add('hidden');
-  setStatus('');
-}
-
-function parseList() {
-  return document.getElementById('films').value
-    .split(/\r?\n/)
-    .map(function(x) { return x.trim(); })
-    .filter(Boolean)
-    .map(function(line, i) {
-      let p = line.split('|').map(function(x) { return x.trim(); });
-      return {
-        line: i + 1,
-        query: p[0],
-        year: p[1] || '',
-        place: (p[2] || '').toLowerCase(),
-        rating: p[3] || '',
-        festival: p[4] || '',
-        selected: null,
-        candidates: [],
-        runtime: null
-      };
-    });
-}
-
-async function api(path) {
-  let r = await fetch(API + path, {
-    headers: {
-      Authorization: 'Bearer ' + token(),
-      accept: 'application/json'
-    }
-  });
-  if (!r.ok) {
-    let msg = 'Erro ' + r.status;
-    try {
-      let j = await r.json();
-      msg = j.status_message || msg;
-    } catch (e) {}
-    throw Error(msg);
-  }
-  return r.json();
-}
-
-async function searchFilms() {
-  if (!token()) {
-    setStatus('Cole seu API Read Access Token para conectar.');
-    return;
-  }
-  films = parseList();
-  if (!films.length) {
-    setStatus('Cole pelo menos um título.');
-    return;
-  }
-  let btn = document.getElementById('searchBtn');
-  btn.disabled = true;
+async function searchFilms(){
+  if(!token()){setStatus('Cole seu API Read Access Token para conectar.');return}
+  films=parseList();
+  if(!films.length){setStatus('Cole pelo menos um título.');return}
+  let btn=document.getElementById('searchBtn');btn.disabled=true;
   document.getElementById('matches').classList.remove('hidden');
   document.getElementById('result').classList.add('hidden');
-  let out = document.getElementById('matchList');
-  out.innerHTML = '';
-
-  try {
-    for (let i = 0; i < films.length; i++) {
-      let f = films[i];
-      setStatus('Pesquisando ' + (i + 1) + '/' + films.length + ': ' + f.query);
-      let params = new URLSearchParams({
-        query: f.query,
-        include_adult: 'false',
-        language: 'pt-BR'
-      });
-      if (/^\d{4}$/.test(f.year)) params.set('primary_release_year', f.year);
-
-      let data = await api('/search/movie?' + params);
-      let results = data.results || [];
-      if (!results.length) {
-        params.set('language', 'en-US');
-        data = await api('/search/movie?' + params);
-        results = data.results || [];
-      }
-
-      f.candidates = results.slice(0, 8);
-      if (f.year) {
-        f.candidates.sort(function(a, b) {
-          return Number((b.release_date || '').startsWith(f.year)) - Number((a.release_date || '').startsWith(f.year));
-        });
-      }
-      f.selected = f.candidates.find(function(x) {
-        return !f.year || (x.release_date || '').startsWith(f.year);
-      }) || f.candidates[0] || null;
-
-      renderMatch(i);
+  let out=document.getElementById('matchList');out.innerHTML='';
+  try{
+    for(let i=0;i<films.length;i++){
+      let f=films[i];
+      setStatus(`Pesquisando ${i+1}/${films.length}: ${f.query}`);
+      let params=new URLSearchParams({query:f.query,include_adult:'false',language:'pt-BR'});
+      if(/^\d{4}$/.test(f.year))params.set('primary_release_year',f.year);
+      let data=await api('/search/movie?'+params);
+      let results=data.results||[];
+      if(!results.length){params.set('language','en-US');data=await api('/search/movie?'+params);results=data.results||[]}
+      f.candidates=results.slice(0,8);
+      if(f.year){f.candidates.sort((a,b)=>Number((b.release_date||'').startsWith(f.year))-Number((a.release_date||'').startsWith(f.year)))}
+      f.selected=f.candidates.find(x=>!f.year||(x.release_date||'').startsWith(f.year))||f.candidates[0]||null;
+      renderMatch(i)
     }
-    setStatus('Busca concluída: ' + films.length + ' título(s). Confira as correspondências antes de gerar.');
-  } catch (e) {
-    setStatus('Não foi possível consultar o TMDB: ' + e.message);
-  } finally {
-    btn.disabled = false;
-  }
+    setStatus(`Busca concluída: ${films.length} título(s). Confira as correspondências antes de gerar.`)
+  }catch(e){setStatus('Não foi possível consultar o TMDB: '+e.message)}finally{btn.disabled=false}
 }
 
-function renderMatch(i) {
-  let f = films[i];
-  let row = document.createElement('div');
-  row.className = 'filmrow';
-  let m = f.selected;
-  let img = m && m.poster_path
-    ? '<img src="' + IMG + m.poster_path + '" crossorigin="anonymous" alt="Pôster">'
-    : '<div class="missing">SEM<br>PÔSTER</div>';
-
-  let title = m
-    ? esc(m.title) + ' <small>(' + ((m.release_date || '').slice(0, 4) || 'ano n/d') + ') · ' + esc(m.original_title || '') + '</small>'
-    : '<strong>Nenhum resultado encontrado</strong><small>Verifique o título ou tente outro nome.</small>';
-
-  let select = '';
-  if (f.candidates.length) {
-    let opts = f.candidates.map(function(x) {
-      let sel = (m && x.id === m.id) ? 'selected' : '';
-      let yr = (x.release_date || '').slice(0, 4) || 's/ano';
-      return '<option value="' + x.id + '" ' + sel + '>' + esc(x.title) + ' (' + yr + ')</option>';
-    }).join('');
-    select = '<select aria-label="Escolher filme" onchange="chooseFilm(' + i + ',this.value)">' + opts + '</select>';
-  } else {
-    select = '<small>Sem correspondência</small>';
-  }
-
-  let ratingTxt = f.rating ? ' · Nota ' + esc(f.rating) : '';
-  row.innerHTML = img +
-    '<div><strong>' + esc(f.query) + '</strong>' + title +
-    '<small>Local: ' + esc(f.place || 'não confirmado') + ratingTxt + '</small></div>' +
-    select;
-  document.getElementById('matchList').appendChild(row);
+function renderMatch(i){
+  let f=films[i],row=document.createElement('div');row.className='filmrow';let m=f.selected;
+  let img=m&&m.poster_path?`<img src="${IMG+m.poster_path}" crossorigin="anonymous" alt="Pôster">`:'<div class="missing">SEM<br>PÔSTER</div>';
+  let title=m?`${esc(m.title)} <small>(${(m.release_date||'').slice(0,4)||'ano n/d'}) · ${esc(m.original_title||'')}</small>`:'<strong>Nenhum resultado encontrado</strong><small>Verifique o título ou tente outro nome.</small>';
+  let select='';
+  if(f.candidates.length){
+    select=`<select aria-label="Escolher filme" onchange="chooseFilm(${i},this.value)">${f.candidates.map(x=>`<option value="${x.id}" ${m&&x.id===m.id?'selected':''}>${esc(x.title)} (${(x.release_date||'').slice(0,4)||'s/ano'})</option>`).join('')}</select>`
+  }else select='<small>Sem correspondência</small>';
+  row.innerHTML=`${img}<div><strong>${esc(f.query)}</strong>${title}<small>Local: ${esc(f.place||'não confirmado')} ${f.rating?' · Nota '+esc(f.rating):''}</small></div>${select}`;
+  document.getElementById('matchList').appendChild(row)
 }
 
-function chooseFilm(i, id) {
-  films[i].selected = films[i].candidates.find(function(x) {
-    return String(x.id) === String(id);
-  }) || null;
-  let rows = document.getElementById('matchList');
-  rows.innerHTML = '';
-  films.forEach(function(f, j) { renderMatch(j); });
+function chooseFilm(i,id){
+  films[i].selected=films[i].candidates.find(x=>String(x.id)===String(id))||null;
+  let rows=document.getElementById('matchList');rows.innerHTML='';films.forEach((f,j)=>renderMatch(j))
 }
 
-async function buildStory() {
-  let selected = films.filter(function(f) { return f.selected; });
-  if (!selected.length) {
-    setStatus('Nenhum filme foi identificado.');
-    return;
+async function buildStory(){
+  let selected=films.filter(f=>f.selected);
+  if(!selected.length){setStatus('Nenhum filme foi identificado.');return}
+  let totalMin=0,known=0;
+  for(let i=0;i<selected.length;i++){
+    let f=selected[i];
+    setStatus(`Buscando duração ${i+1}/${selected.length}: ${f.selected.title}`);
+    try{
+      let d=await api('/movie/'+f.selected.id+'?language=pt-BR');
+      f.runtime=Number(d.runtime)||null;
+      if(f.runtime){totalMin+=f.runtime;known++}
+    }catch(e){f.runtime=null}
   }
 
-  let totalMin = 0;
-  let known = 0;
-  for (let i = 0; i < selected.length; i++) {
-    let f = selected[i];
-    setStatus('Buscando duração ' + (i + 1) + '/' + selected.length + ': ' + f.selected.title);
-    try {
-      let d = await api('/movie/' + f.selected.id + '?language=pt-BR');
-      f.runtime = Number(d.runtime) || null;
-      if (f.runtime) {
-        totalMin += f.runtime;
-        known++;
-      }
-    } catch (e) {
-      f.runtime = null;
+  let home=selected.filter(f=>/casa|home/.test(f.place)).length;
+  let cinema=selected.filter(f=>/cinema|theater|theatre/.test(f.place)).length;
+  let unknown=selected.length-home-cinema;
+
+  document.getElementById('totalNum').textContent=String(selected.length).padStart(2,'0');
+  document.getElementById('homeNum').textContent=home;
+  document.getElementById('cinemaNum').textContent=cinema+unknown;
+  document.getElementById('hoursNum').textContent=known?`≈ ${Math.round(totalMin/60)}H`:'—';
+
+  const monthIndex=Number(document.getElementById('monthSelect').value);
+  const yearValue=Number(document.getElementById('yearInput').value);
+  const monthName=new Date(yearValue,monthIndex,1).toLocaleDateString('pt-BR',{month:'long'});
+  document.getElementById('monthNameLabel').textContent=monthName.toUpperCase();
+  document.getElementById('yearNumLabel').textContent=yearValue;
+
+  let grid=document.getElementById('posterGrid');
+  grid.innerHTML='';
+
+  selected.forEach((f)=>{
+    let card=document.createElement('div');
+    card.className='poster-card';
+
+    if(f.selected.poster_path){
+      let img=document.createElement('img');
+      img.src=IMG+f.selected.poster_path;
+      img.crossOrigin='anonymous';
+      img.alt=f.selected.title;
+      card.appendChild(img);
+    }else{
+      let ph=document.createElement('div');
+      ph.className='ph';
+      ph.textContent=f.selected.title;
+      card.appendChild(ph);
     }
-  }
+    grid.appendChild(card);
+  });
 
-  let home = selected.filter(function(f) { return /casa|home/.test
+  document.getElementById('result').classList.remove('hidden');
+  setStatus(`Story montada! ${known}/${selected.length} duração(ões) encontradas.`);
+  document.getElementById('result').scrollIntoView({behavior:'smooth'})
+}
+
+async function downloadStory(){
+  if(!window.html2canvas){alert('Biblioteca de exportação não carregou. Verifique sua conexão.');return}
+  let el=document.getElementById('story');
+  let canvas=await html2canvas(el,{scale:3,backgroundColor:'#080808',useCORS:true,allowTaint:false,logging:false});
+  let a=document.createElement('a');
+  a.download='cine-retrospectiva.png';
+  a.href=canvas.toDataURL('image/png');
+  a.click()
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body>
+</html>
